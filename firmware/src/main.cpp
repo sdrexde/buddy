@@ -46,7 +46,7 @@
 #define WIFI_PASS ""
 #endif
 
-#define FW_VERSION "0.7.0"
+#define FW_VERSION "0.7.2"
 
 // Zeitzone Deutschland inkl. Sommerzeitregel.
 // LovyanGFX: 0-3 nur gedreht, 4-7 gedreht und gespiegelt. Dieses Panel

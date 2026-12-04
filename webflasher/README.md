@@ -1,7 +1,7 @@
 # Buddy Webflasher
 
 Statische Seite, die die Firmware per **Web Serial** direkt aus dem Browser auf
-das Board schreibt — dasselbe Prinzip wie Kumikis Installer.
+das Board schreibt.
 
 ## Starten
 

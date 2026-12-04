@@ -256,10 +256,11 @@ ersetzen.
 
 ## 8. Offene Punkte
 
-**`FW_VERSION` ist nicht nachgezogen.** `main.cpp` sagt `"0.7.0"`, die
-ausgelieferten Binärdateien und Manifeste sagen 0.7.1. Das Gerät zeigt in
-der NETZ-Ansicht also 0.7.0, der Webflasher 0.7.1. Vor dem nächsten
-Release die Zeile 49 bumpen und neu bauen.
+**`FW_VERSION` — erledigt in 0.7.2.** Die als 0.7.1 ausgelieferte Firmware
+meldete intern noch `"0.7.0"`. Jetzt steht in `main.cpp` Zeile 49 `"0.7.2"`,
+neu gebaut mit `release.sh 0.7.2`; Gerät und Webflasher zeigen dieselbe
+Nummer. Bei jedem Release: zuerst `FW_VERSION`, dann `release.sh <version>`
+mit derselben Nummer.
 
 **Bei scharfer Alarmanlage schweigt die Eingangstür.** Die Alarm-Zentrale
 schaltet `automation.eingangstur_offen` beim Scharfschalten ab

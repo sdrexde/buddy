@@ -140,13 +140,13 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <main>
 
   <header>
-    <p class="eyebrow">Sunton ESP32-2432S024R · Firmware <span id="ver2">0.7.1</span></p>
+    <p class="eyebrow">Sunton ESP32-2432S024R · Firmware <span id="ver2">0.7.2</span></p>
     <h1>Buddy Installer</h1>
     <p class="lede">Gesicht, Uhr, Timer und Pomodoro auf dem 2,4-Zoll-Display. Platine per USB-C anstecken und direkt aus dem Browser flashen — kein Arduino, kein PlatformIO.</p>
   </header>
 
   <section class="install">
-    <esp-web-install-button manifest="manifest.json?v=0.7.1">
+    <esp-web-install-button manifest="manifest.json?v=0.7.2">
       <button class="go" slot="activate">Buddy installieren</button>
       <span slot="unsupported" class="unsupported">
         Dieser Browser kann nicht flashen. Web Serial gibt es nur in <strong>Chrome</strong>, <strong>Edge</strong> und <strong>Opera</strong> auf dem Desktop — nicht in Firefox, Safari oder auf dem Handy.
@@ -159,7 +159,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <p class="unsupported" id="vermismatch" hidden></p>
 
     <div style="margin-top:1.6rem">
-      <esp-web-install-button manifest="manifest-update.json?v=0.7.1">
+      <esp-web-install-button manifest="manifest-update.json?v=0.7.2">
         <button class="go secondary" slot="activate">Nur aktualisieren</button>
         <span slot="unsupported" hidden></span>
         <span slot="not-allowed" hidden></span>
@@ -268,7 +268,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   </section>
 
   <footer>
-    Eigenbau, inspiriert von Kumiki. Kein Code und keine Druckdatei von dort übernommen.
+    Buddy · Eigenbau
   </footer>
 
 </main>
@@ -280,7 +280,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 // Browser-Cache faellt damit sofort auf, statt still die falsche Firmware
 // zu flashen.
 (function () {
-  var ERWARTET = "0.7.1";
+  var ERWARTET = "0.7.2";
   var out = document.getElementById("ver");
   var warn = document.getElementById("vermismatch");
   fetch("manifest.json", { cache: "no-store" })
