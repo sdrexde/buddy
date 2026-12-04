@@ -1,0 +1,13 @@
+{
+  "name": "Buddy Treibertest",
+  "version": "1",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "firmware/drivertest-esp32-2432S024.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

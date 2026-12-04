@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buddy Installer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: eine schmale Spalte, Platine-Orange als einziger Akzent auf Werkbank-Dunkel. */
+:root {
+  --bg:      #faf8f5;
+  --surface: #ffffff;
+  --line:    #e4ded5;
+  --fg:      #1c1a17;
+  --muted:   #6d665c;
+  --accent:  #d97b06;
+  --accent-fg: #ffffff;
+  --ok:      #1d7a4c;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:      #131210;
+    --surface: #1c1a17;
+    --line:    #312d27;
+    --fg:      #f2eee8;
+    --muted:   #a09789;
+    --accent:  #f5a524;
+    --accent-fg: #1c1408;
+    --ok:      #5cc98c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:      #131210;
+  --surface: #1c1a17;
+  --line:    #312d27;
+  --fg:      #f2eee8;
+  --muted:   #a09789;
+  --accent:  #f5a524;
+  --accent-fg: #1c1408;
+  --ok:      #5cc98c;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 3rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+h1 { font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 700; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.9rem; }
+p  { margin: 0; max-width: 62ch; }
+a  { color: var(--accent); }
+
+.eyebrow {
+  font: 500 0.75rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.9rem;
+}
+.lede { color: var(--muted); margin-top: 0.75rem; }
+
+/* Installieren */
+/* Solange das Custom Element nicht definiert ist, wuerden alle Slots
+   gleichzeitig sichtbar sein -- bis dahin nur den Button zeigen. */
+esp-web-install-button:not(:defined) [slot="unsupported"],
+esp-web-install-button:not(:defined) [slot="not-allowed"] { display: none; }
+.install { display: flex; flex-direction: column; gap: 0.9rem; align-items: flex-start; }
+button.go {
+  font: 600 1rem/1 var(--sans);
+  background: var(--accent);
+  color: var(--accent-fg);
+  border: 0;
+  border-radius: 8px;
+  padding: 0.95rem 1.6rem;
+  cursor: pointer;
+}
+button.go:hover { filter: brightness(1.08); }
+button.go.secondary { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+button.go.secondary:hover { border-color: var(--accent); filter: none; }
+.card .install, .card esp-web-install-button { margin-top: 0.9rem; display: block; }
+button.go:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.hint { font-size: 0.875rem; color: var(--muted); }
+.unsupported {
+  border-left: 3px solid var(--accent);
+  padding: 0.6rem 0 0.6rem 1rem;
+  font-size: 0.925rem;
+}
+
+/* Schritte */
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; counter-reset: step; }
+ol.steps li { display: grid; grid-template-columns: 1.8rem 1fr; gap: 0.9rem; counter-increment: step; }
+ol.steps li::before {
+  content: counter(step);
+  font: 500 0.8rem/1.8rem var(--mono);
+  text-align: center;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  height: 1.8rem;
+}
+ol.steps strong { font-weight: 600; }
+ol.steps span { display: block; color: var(--muted); font-size: 0.925rem; }
+
+/* Platinen-Daten */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.4rem; }
+dl.spec { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.5rem; font-size: 0.925rem; }
+dl.spec dt { color: var(--muted); }
+dl.spec dd { margin: 0; font-family: var(--mono); font-size: 0.875rem; }
+
+details { border-top: 1px solid var(--line); padding: 0.9rem 0; }
+details summary { cursor: pointer; font-weight: 500; }
+details summary::marker { color: var(--accent); }
+ol.micro { margin: 0.7rem 0 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.925rem; display: grid; gap: 0.35rem; }
+ol.micro strong { color: var(--fg); font-weight: 600; }
+details p { margin-top: 0.7rem; color: var(--muted); font-size: 0.925rem; }
+code { font-family: var(--mono); font-size: 0.85em; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0.1em 0.35em; }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <p class="eyebrow">Sunton ESP32-2432S024R · Firmware <span id="ver2">0.7.0</span></p>
+    <h1>Buddy Installer</h1>
+    <p class="lede">Gesicht, Uhr, Timer und Pomodoro auf dem 2,4-Zoll-Display. Platine per USB-C anstecken und direkt aus dem Browser flashen — kein Arduino, kein PlatformIO.</p>
+  </header>
+
+  <section class="install">
+    <esp-web-install-button manifest="manifest.json?v=0.7.0">
+      <button class="go" slot="activate">Buddy installieren</button>
+      <span slot="unsupported" class="unsupported">
+        Dieser Browser kann nicht flashen. Web Serial gibt es nur in <strong>Chrome</strong>, <strong>Edge</strong> und <strong>Opera</strong> auf dem Desktop — nicht in Firefox, Safari oder auf dem Handy.
+      </span>
+      <span slot="not-allowed" class="unsupported">
+        Flashen geht nur über <code>https://</code> oder <code>http://localhost</code>.
+      </span>
+    </esp-web-install-button>
+    <p class="hint">Version <strong id="ver">wird gelesen …</strong> · Erstinstallation, löscht alle Einstellungen</p>
+    <p class="unsupported" id="vermismatch" hidden></p>
+
+    <div style="margin-top:1.6rem">
+      <esp-web-install-button manifest="manifest-update.json?v=0.7.0">
+        <button class="go secondary" slot="activate">Nur aktualisieren</button>
+        <span slot="unsupported" hidden></span>
+        <span slot="not-allowed" hidden></span>
+      </esp-web-install-button>
+      <p class="hint">Schreibt nur die Anwendung ab <code>0x10000</code>.
+      WLAN-Zugang, Touch-Kalibrierung, Ausrichtung und Vorlagen bleiben
+      erhalten — das vollständige Image oben beginnt bei <code>0x0</code> und
+      überschreibt dabei den Einstellungsbereich bei <code>0x9000</code>.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Fast richtig, aber am Rand fehlt etwas?</h2>
+    <p>Dann sitzt ein Versatz im Speicher des Controllers. Um ihn zu korrigieren, muss man wissen, <strong>wie viel</strong> fehlt — schätzen reicht nicht. Der Feintest legt ein beschriftetes Pixel-Lineal an jede Kante.</p>
+    <p class="hint" style="margin-top:0.9rem">Abzulesen: die größte noch sichtbare Zahl am unteren Rand, und ob die rote Linie <strong>LETZTE ZEILE</strong> zu sehen ist. <code>BOOT</code> wechselt den Treiber.</p>
+    <esp-web-install-button manifest="manifest-fit.json">
+      <button class="go secondary" slot="activate">Feintest flashen</button>
+      <span slot="unsupported" hidden></span>
+      <span slot="not-allowed" hidden></span>
+    </esp-web-install-button>
+  </section>
+
+  <section class="card">
+    <h2>Doppeltes Bild oder Spiegelschrift?</h2>
+    <p>Dann stimmt nicht die Rotation, sondern der <strong>Display-Treiber</strong>. Diese Module gibt es mit ILI9341 und mit ST7789. Nimmt der Controller die Zeilen-Spalten-Vertauschung nicht an, läuft ein 320 Pixel breiter Schreibvorgang in einem 240 Pixel breiten Speicher über — das Bild erscheint doppelt.</p>
+    <p class="hint" style="margin-top:0.9rem">Der Treibertest zeigt beide Treiber in allen acht Rotationen, je 3,5 Sekunden. Gesucht ist das Bild, das <strong>einfach, lesbar und randlos</strong> ist, mit <strong>OBEN</strong> zur LED-Kante und Rot links oben. Oben steht Treibername und Nummer — die genügt mir.</p>
+    <esp-web-install-button manifest="manifest-driver.json">
+      <button class="go secondary" slot="activate">Treibertest flashen</button>
+      <span slot="unsupported" hidden></span>
+      <span slot="not-allowed" hidden></span>
+    </esp-web-install-button>
+  </section>
+
+  <section class="card">
+    <h2>Display steht schief?</h2>
+    <p>Diese 2,4-Zoll-Module gibt es mit unterschiedlich verbauten Panels. Welche der acht Varianten stimmt, lässt sich nicht aus der Ferne bestimmen — deshalb macht es die Firmware selbst: <strong><code>BOOT</code> auf der Rückseite drücken</strong> dreht die Anzeige eine Stufe weiter und merkt sich das dauerhaft. Einmal durchtippen genügt, kein Neuflashen.</p>
+    <p class="hint" style="margin-top:0.9rem">Wer es lieber systematisch mag: der Display-Test zeigt alle acht Varianten nacheinander mit Eckmarken, je fünf Sekunden.</p>
+    <esp-web-install-button manifest="manifest-test.json">
+      <button class="go secondary" slot="activate">Display-Test flashen</button>
+      <span slot="unsupported" hidden></span>
+      <span slot="not-allowed" hidden></span>
+    </esp-web-install-button>
+    <p class="hint">Gesucht ist die Nummer, bei der der Rahmen alle vier Kanten berührt, <strong>OBEN</strong> zur Kante mit LED und Fotowiderstand zeigt, das rote Quadrat links oben sitzt und die Schrift lesbar ist. Diese Nummer dann in <code>platformio.ini</code> bei <code>DISPLAY_ROTATION</code> eintragen und neu bauen.</p>
+  </section>
+
+  <section>
+    <h2>Ablauf</h2>
+    <ol class="steps">
+      <li><div><strong>Board anstecken</strong><span>USB-C am unteren Rand der Platine, Datenkabel — reine Ladekabel melden kein Gerät.</span></div></li>
+      <li><div><strong>Installieren klicken</strong><span>Im Port-Dialog den Eintrag mit <code>CH340</code> oder <code>USB Serial</code> wählen.</span></div></li>
+      <li><div><strong>Touch kalibrieren</strong><span>Nach dem ersten Start nacheinander die vier Ecken mit dem Stift antippen. Die Werte bleiben gespeichert.</span></div></li>
+      <li><div><strong>Anzeige ausrichten</strong><span>Steht das Bild schief: <code>BOOT</code> auf der Rückseite drücken, bis das Gesicht über den USB-Anschluss schaut. Jeder Druck dreht eine Stufe weiter, die Wahl bleibt gespeichert. Danach fragt das Gerät die Touch-Ecken neu ab — eine Kalibrierung gilt immer nur für eine Ausrichtung.</span></div></li>
+      <li><div><strong>WLAN eingeben</strong><span>Zwei Wege, beide ohne Neubauen. Direkt im Installer: nach dem Flashen fragt er nach SSID und Passwort. Oder am Gerät: es macht ein eigenes Netz <code>Buddy-XXXX</code> auf, Name und Passwort stehen in der Ansicht <strong>NETZ</strong> auf dem Display. Verbinden, beliebige Seite aufrufen, Formular ausfüllen.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Was drauf läuft</h2>
+    <dl class="spec">
+      <dt>Controller</dt><dd>ESP32-WROOM-32 · 4 MB Flash · kein PSRAM</dd>
+      <dt>Display</dt><dd>ST7789 · 240 × 320 · SPI2</dd>
+      <dt>Touch</dt><dd>XPT2046 · resistiv · Stift</dd>
+      <dt>Ansichten</dt><dd>Gesicht · Uhr · Timer · Pomodoro · Netz</dd>
+      <dt>Bedienung</dt><dd>Tap oben / unten blättert, Mitte löst aus</dd>
+      <dt>WLAN</dt><dd>eigener Accesspoint oder Improv</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Wenn etwas klemmt</h2>
+    <details>
+      <summary>Kein Port im Auswahldialog</summary>
+      <p>Unter Windows fehlt meist der Treiber für den USB-Seriell-Wandler. Den CH340-Treiber installieren und das Board neu anstecken. Unter Linux muss der Benutzer in der Gruppe <code>dialout</code> sein.</p>
+    </details>
+    <details open>
+      <summary>„Failed to initialize&#8220; — Chip meldet sich nicht</summary>
+      <p>Der Port steht, aber der ESP32 ist nicht im Bootloader. Von Hand hineinbringen — die Reihenfolge ist entscheidend, <code>BOOT</code> muss die ganze Zeit gedrückt bleiben:</p>
+      <ol class="micro">
+        <li><code>BOOT</code> gedrückt halten (Taster oben links auf der Rückseite, der untere der beiden).</li>
+        <li>Mit der anderen Hand <code>RST</code> kurz tippen und wieder loslassen.</li>
+        <li><code>BOOT</code> <strong>weiter gedrückt halten</strong> und jetzt erst <strong>Installieren</strong> klicken.</li>
+        <li>Erst loslassen, wenn der Fortschrittsbalken läuft.</li>
+      </ol>
+      <p>Läuft es danach durch, hat die automatische Reset-Schaltung über DTR/RTS gehakt — kein Defekt, beim nächsten Mal einfach wieder so machen.</p>
+    </details>
+    <details>
+      <summary>Falscher Port ausgewählt</summary>
+      <p>Bluetooth und manche Dienste belegen eigene COM-Ports, die sich genauso anbieten. Zum Prüfen: Board abziehen, Portliste ansehen, Board anstecken — der neu hinzugekommene Port ist der richtige.</p>
+    </details>
+    <details>
+      <summary>Port ist von einem anderen Programm belegt</summary>
+      <p>Arduino IDE, PlatformIO-Monitor, PuTTY oder ein serielles Terminal halten den Port exklusiv. Alles schließen, was die Platine schon offen hat, und neu laden.</p>
+    </details>
+    <details>
+      <summary>Gar nichts hilft — ohne Browser flashen</summary>
+      <p><code>flash.cmd</code> im selben Ordner macht dasselbe mit esptool direkt, ohne Web Serial. Das gibt im Gegensatz zum Browser eine aussagekräftige Fehlermeldung.</p>
+    </details>
+    <details>
+      <summary>Bild gedreht, gespiegelt oder rechts ein weißer Streifen</summary>
+      <p>Alles dasselbe Problem. <code>BOOT</code> auf der Rückseite drücken, bis es passt — fertig. Wer den Wert fest ins Image schreiben will, trägt ihn in <code>platformio.ini</code> bei <code>DISPLAY_ROTATION</code> ein; 0–3 drehen nur, 4–7 drehen und spiegeln.</p>
+    </details>
+    <details>
+      <summary>Touch trifft daneben</summary>
+      <p>Beim Einschalten den Stift aufs Display drücken — dann startet die Kalibrierung erneut. Nach einem Rotationswechsel passiert das von selbst: die gespeicherten Werte gelten nur für die Ausrichtung, in der sie gemessen wurden, sonst reagieren einzelne Ecken gar nicht mehr.</p>
+    </details>
+  </section>
+
+  <footer>
+    Eigenbau, inspiriert von Kumiki. Kein Code und keine Druckdatei von dort übernommen.
+  </footer>
+
+</main>
+<!-- esp-web-tools 10.5.2, lokal mitgeliefert (Apache-2.0) -- kein CDN noetig,
+     der Flasher funktioniert damit auch ohne Internet. -->
+<script>
+// Zeigt die Version, die wirklich im manifest.json steht -- nicht die, die
+// beim Schreiben dieser Seite aktuell war. Ein alter Ordner oder ein
+// Browser-Cache faellt damit sofort auf, statt still die falsche Firmware
+// zu flashen.
+(function () {
+  var ERWARTET = "0.7.0";
+  var out = document.getElementById("ver");
+  var warn = document.getElementById("vermismatch");
+  fetch("manifest.json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (m) {
+      out.textContent = m.version;
+      var k = document.getElementById("ver2");
+      if (k) k.textContent = m.version;
+      var datei = (m.builds && m.builds[0].parts[0].path) || "?";
+      if (m.version !== ERWARTET) {
+        warn.hidden = false;
+        warn.innerHTML =
+          "<strong>Alter Stand.</strong> Diese Seite gehört zu Version " +
+          ERWARTET + ", das Manifest meldet aber <strong>" + m.version +
+          "</strong> und würde <code>" + datei + "</code> flashen. " +
+          "Das Archiv in einen leeren Ordner entpacken und neu laden.";
+      }
+    })
+    .catch(function () {
+      out.textContent = "nicht lesbar";
+      warn.hidden = false;
+      warn.textContent = "manifest.json konnte nicht gelesen werden. " +
+        "Läuft der Server im Ordner webflasher?";
+    });
+})();
+</script>
+<script type="module" src="vendor/esp-web-tools/install-button.js"></script>
+</body>
+</html>

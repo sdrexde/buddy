@@ -1,0 +1,11 @@
+# Build
+firmware/.pio/
+.pio/
+# Python
+__pycache__/
+*.pyc
+# Zugangsdaten -- nur secrets.h.example gehoert ins Repo
+firmware/src/secrets.h
+# Systemdateien
+.DS_Store
+Thumbs.db

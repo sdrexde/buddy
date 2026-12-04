@@ -1,0 +1,12 @@
+{
+  "id": "weather",
+  "name": "Wetter",
+  "refresh_s": 900,
+  "source": { "url": "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.405&current=temperature_2m,relative_humidity_2m,wind_speed_10m" },
+  "rows": [
+    { "type": "big",   "value": "$.current.temperature_2m", "unit": "°C", "digits": 1 },
+    { "type": "value", "label": "Luftfeuchte", "value": "$.current.relative_humidity_2m", "unit": "%" },
+    { "type": "value", "label": "Wind", "value": "$.current.wind_speed_10m", "unit": "km/h" },
+    { "type": "note",  "text": "Berlin · open-meteo.com" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "focus",
+  "name": "Fokus",
+  "data": { "tagesziel": "Firmware-Skelett", "offen": 3, "erledigt": 5 },
+  "rows": [
+    { "type": "note",  "text": "Heute" },
+    { "type": "label", "value": "$.tagesziel" },
+    { "type": "bar",   "label": "Erledigt", "value": "$.erledigt", "max": 8 },
+    { "type": "value", "label": "Offen", "value": "$.offen" }
+  ]
+}
