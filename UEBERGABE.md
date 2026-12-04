@@ -9,8 +9,7 @@ Projektordner: `/home/user/buddy`
 
 ## 1. Was das ist
 
-Ein Tischgerät nach dem Vorbild von [kumiki.xyz](https://kumiki.xyz/):
-animiertes Gesicht mit Augen und Mund, Uhr, Timer, Pomodoro — dazu
+Ein eigenständiges Tischgerät: animiertes Gesicht mit Augen und Mund, Uhr, Timer, Pomodoro — dazu
 Meldungen aus Home Assistant (Klingel, Türen, Waschmaschine). Hochkant,
 USB-C unten, die Augen schauen über den Stecker.
 

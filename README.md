@@ -1,4 +1,4 @@
-# Buddy — Desk-Companion (Kumiki-artig), Eigenbau
+# Buddy — Desk-Companion, Eigenbau
 
 Ein Simulator für einen kleinen Schreibtisch-Begleiter mit Gesicht, Uhr, Timer,
 Pomodoro und Widgets — lauffähig auf dem Raspberry Pi oder jedem Desktop,
@@ -82,11 +82,3 @@ Assistant ruft dafür nur eine Adresse auf dem Gerät auf — siehe
    Partitionen müsste die Netzwerksuche abgespeckt werden.
 4. Gehäuse steht in `gehaeuse/` — vor dem großen Druck `passtest.stl` drucken
    und die sechs noch geschätzten Maße prüfen.
-
-## Rechtliches
-
-Kumiki (kumiki.xyz) steht unter einer eigenen „Persönlichen Nutzungslizenz":
-drucken und benutzen ja, verändern/weitergeben/verkaufen nicht. Dieses Projekt
-übernimmt **keine** Dateien, Modelle oder Code von dort — nur die Produktidee,
-und die ist nicht geschützt. Wer Teile verkaufen oder veröffentlichen will,
-baut von Grund auf neu, so wie hier.
