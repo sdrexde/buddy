@@ -162,6 +162,29 @@ Die Adresse ist bewusst allgemein gehalten, die Klingel ist nur ein Fall:
       dauer: 0
 ```
 
+## Fertige Vorlagen
+
+Unter `http://192.168.11.18/meldungen` eintragen:
+
+| Kürzel | Text | Symbol | Sekunden |
+| --- | --- | --- | --- |
+| `klingel` | Es klingelt | `bell` | 20 |
+| `haustuer` | Eingangstür offen | `door` | 0 |
+| `gartentor` | Gartentür offen | `gate` | 0 |
+| `garage` | Garage offen | `garage` | 0 |
+| `wasch` | Waschmaschine fertig | `washer` | 60 |
+
+`0` heißt: bleibt stehen, bis Home Assistant sie zurückzieht. Die drei
+Türzustände brauchen deshalb je zwei Automationen, die Klingel und die
+Waschmaschine nur eine.
+
+Aufruf aus Home Assistant:
+
+```text
+http://192.168.11.18/notify?preset=haustuer
+http://192.168.11.18/notify?preset=haustuer&clear=1
+```
+
 ## Vorher im Simulator testen
 
 Der Simulator versteht dieselbe Adresse. Auf dem Pi:

@@ -22,9 +22,9 @@ static const char* kIconNames[IC_COUNT] = {
     "bell", "door", "gate", "garage", "washer", "window", "mail",
     "drop", "lock", "person", "car", "bulb", "trash", "info", "warn"};
 static const char* kIconLabels[IC_COUNT] = {
-    "Klingel", "Tuer offen", "Gartentor offen", "Garage offen", "Waschmaschine",
+    "Klingel", "Tür offen", "Gartentor offen", "Garage offen", "Waschmaschine",
     "Fenster offen", "Post", "Wasser", "Abgeschlossen", "Bewegung", "Auto",
-    "Licht", "Muell", "Hinweis", "Achtung"};
+    "Licht", "Müll", "Hinweis", "Achtung"};
 
 inline uint8_t iconByName(const char* n) {
   for (uint8_t i = 0; i < IC_COUNT; ++i)

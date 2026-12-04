@@ -28,6 +28,9 @@
 
 #include "board.h"
 #include "face.h"
+#include "font_bold17.h"
+#include "font_sans12.h"
+#include "font_sans16.h"
 #include "icons.h"
 #include "portal.h"
 
@@ -222,7 +225,7 @@ static void drawDial(LovyanGFX* g, float frac, const char* big, const char* labe
             90 - 360 * fminf(frac, 1.0f), w);
   }
   centerText(g, big, cy - (int)sc(6), th.fg, &fonts::FreeSansBold18pt7b, 1.2f);
-  centerText(g, label, cy + (int)sc(40), th.dim, &fonts::FreeSans9pt7b);
+  centerText(g, label, cy + (int)sc(40), th.dim, &BuddySans12);
 }
 
 static void drawClock(LovyanGFX* g) {
@@ -239,16 +242,16 @@ static void drawClock(LovyanGFX* g) {
     centerText(g, "--:--", fy(0.408f) - bandOffset(), th.dim,
                &fonts::FreeSansBold24pt7b, 1.4f);
     centerText(g, "warte auf WLAN", fy(0.546f) - bandOffset(), th.dim,
-               &fonts::FreeSans9pt7b);
+               &BuddySans12);
     return;
   }
   strftime(buf, sizeof(buf), "%H:%M", &tm);
   centerText(g, buf, fy(0.408f) - bandOffset(), th.fg, &fonts::FreeSansBold24pt7b, 1.4f);
   centerText(g, kWd[tm.tm_wday], fy(0.546f) - bandOffset(), th.accent,
-             &fonts::FreeSans12pt7b);
+             &BuddySans16);
   snprintf(buf, sizeof(buf), "%d. %s %d", tm.tm_mday, kMon[tm.tm_mon],
            1900 + tm.tm_year);
-  centerText(g, buf, fy(0.608f) - bandOffset(), th.dim, &fonts::FreeSans9pt7b);
+  centerText(g, buf, fy(0.608f) - bandOffset(), th.dim, &BuddySans12);
 
   const int step = (int)sc(12), y = fy(0.692f) - bandOffset();
   for (int i = 0; i < 12; ++i) {
@@ -264,7 +267,7 @@ static void drawTimer(LovyanGFX* g) {
     snprintf(buf, sizeof(buf), "%d min", timerPreset / 60);
     centerText(g, buf, fy(0.4375f) - bandOffset(), th.fg, &fonts::FreeSansBold24pt7b);
     centerText(g, "Tap: starten", fy(0.596f) - bandOffset(), th.dim,
-               &fonts::FreeSans9pt7b);
+               &BuddySans12);
     return;
   }
   mmss(timerC.left, buf);
@@ -278,9 +281,9 @@ static void drawPomodoro(LovyanGFX* g) {
     centerText(g, "Pomodoro", fy(0.408f) - bandOffset(), th.fg,
                &fonts::FreeSansBold18pt7b);
     centerText(g, "25 min Fokus · 5 min Pause", fy(0.496f) - bandOffset(), th.dim,
-               &fonts::FreeSans9pt7b);
+               &BuddySans12);
     centerText(g, "Tap: starten", fy(0.604f) - bandOffset(), th.accent,
-               &fonts::FreeSans9pt7b);
+               &BuddySans12);
   } else {
     static const char* kPhase[] = {"Fokus", "kurze Pause", "lange Pause"};
     char buf[16];
@@ -302,25 +305,25 @@ static uint32_t netResetArmed = 0;
 static void drawNet(LovyanGFX* g) {
   const int y0 = fy(0.33f) - bandOffset();
   if (portal::apActive()) {
-    centerText(g, "Einrichtung", y0, th.accent, &fonts::FreeSansBold12pt7b);
-    centerText(g, "WLAN am Handy:", y0 + 34, th.dim, &fonts::FreeSans9pt7b);
-    centerText(g, portal::apSsid(), y0 + 58, th.fg, &fonts::FreeSansBold12pt7b);
-    centerText(g, "Passwort:", y0 + 88, th.dim, &fonts::FreeSans9pt7b);
-    centerText(g, portal::apPass(), y0 + 110, th.fg, &fonts::FreeSansBold12pt7b);
-    centerText(g, portal::address().c_str(), y0 + 142, th.accent, &fonts::FreeSans9pt7b);
+    centerText(g, "Einrichtung", y0, th.accent, &BuddyBold17);
+    centerText(g, "WLAN am Handy:", y0 + 34, th.dim, &BuddySans12);
+    centerText(g, portal::apSsid(), y0 + 58, th.fg, &BuddyBold17);
+    centerText(g, "Passwort:", y0 + 88, th.dim, &BuddySans12);
+    centerText(g, portal::apPass(), y0 + 110, th.fg, &BuddyBold17);
+    centerText(g, portal::address().c_str(), y0 + 142, th.accent, &BuddySans12);
   } else if (portal::connected()) {
-    centerText(g, "Verbunden", y0, th.good, &fonts::FreeSansBold12pt7b);
-    centerText(g, portal::staSsid().c_str(), y0 + 34, th.fg, &fonts::FreeSans12pt7b);
-    centerText(g, portal::address().c_str(), y0 + 70, th.accent, &fonts::FreeSansBold12pt7b);
-    centerText(g, "im Browser erreichbar", y0 + 100, th.dim, &fonts::FreeSans9pt7b);
+    centerText(g, "Verbunden", y0, th.good, &BuddyBold17);
+    centerText(g, portal::staSsid().c_str(), y0 + 34, th.fg, &BuddySans16);
+    centerText(g, portal::address().c_str(), y0 + 70, th.accent, &BuddyBold17);
+    centerText(g, "im Browser erreichbar", y0 + 100, th.dim, &BuddySans12);
   } else {
     centerText(g, portal::connecting() ? "Verbinde ..." : "Kein WLAN", y0,
-               th.warn, &fonts::FreeSansBold12pt7b);
-    centerText(g, portal::staSsid().c_str(), y0 + 34, th.dim, &fonts::FreeSans9pt7b);
+               th.warn, &BuddyBold17);
+    centerText(g, portal::staSsid().c_str(), y0 + 34, th.dim, &BuddySans12);
   }
   if (netResetArmed)
     centerText(g, "nochmal tippen = zuruecksetzen", fy(0.80f) - bandOffset(),
-               th.warn, &fonts::FreeSans9pt7b);
+               th.warn, &BuddySans12);
 }
 
 // Statischer Rahmen: Titel, Seitenpunkte, Toast. Nur bei Bedarf neu zeichnen.
@@ -334,7 +337,7 @@ static void drawChrome() {
     tft.fillRect(0, kBandY + kBandH, tft.width(), tft.height() - kBandY - kBandH, th.bg);
   }
 
-  tft.setFont(&fonts::FreeSans9pt7b);
+  tft.setFont(&BuddySans12);
   tft.setTextSize(1.0f);
   tft.setTextColor(th.dim, th.bg);
   tft.setTextDatum(middle_center);
@@ -460,7 +463,7 @@ static void pollBootButton() {
     // Hinweis direkt zeichnen, ohne den Bildschirm zu loeschen
     const int h = tft.height();
     tft.fillRect(0, h - 56, tft.width(), 34, th.card);
-    tft.setFont(&fonts::FreeSansBold12pt7b);
+    tft.setFont(&BuddyBold17);
     tft.setTextSize(1.0f);
     tft.setTextColor(th.accent, th.card);
     tft.setTextDatum(middle_center);
@@ -582,7 +585,7 @@ static void drawNotify(LovyanGFX* g, float dt) {
   drawIcon(g, a.kind, col, th.bg, g->width() / 2, fy(0.40f) - bandOffset(),
            sc(50), a.t);
   centerText(g, a.title.c_str(), fy(0.63f) - bandOffset(), th.fg,
-             &fonts::FreeSansBold12pt7b);
+             &BuddyBold17);
 
   const int w = (int)(g->width() * 0.5f);
   const int x = (g->width() - w) / 2, y = fy(0.72f) - bandOffset();
@@ -671,11 +674,11 @@ void setup() {
                     calRot, gRot);
     tft.fillScreen(th.bg);
     centerText(&tft, "Touch einrichten", tft.height() / 2 - 44, th.fg,
-               &fonts::FreeSansBold12pt7b);
+               &BuddyBold17);
     centerText(&tft, "Die vier Ecken", tft.height() / 2 - 12, th.dim,
-               &fonts::FreeSans9pt7b);
+               &BuddySans12);
     centerText(&tft, "mit dem Stift antippen", tft.height() / 2 + 8, th.dim,
-               &fonts::FreeSans9pt7b);
+               &BuddySans12);
     delay(1200);
     tft.calibrateTouch(cal, th.accent, th.bg, 20);
     prefs.putBytes("cal", cal, sizeof(cal));

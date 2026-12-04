@@ -86,14 +86,14 @@ void sendForm(const String& note) {
   }
   p += F("</select></label>"
          "<label>oder Name von Hand<input name=ssid2 autocomplete=off "
-         "placeholder='nur noetig bei verstecktem Netz'></label>"
+         "placeholder='nur nötig bei verstecktem Netz'></label>"
          "<label>Passwort<input name=pass type=password "
          "autocomplete=current-password></label>"
          "<button type=submit>Verbinden</button></form>");
   p += F("<p style='margin-top:1.6rem'><a href='/meldungen'>Meldungen "
          "einstellen</a></p>");
-  p += F("<small>Das Geraet startet nach dem Speichern neu und verbindet sich. "
-         "Klappt das nicht, oeffnet es dieses Netz wieder.</small>"
+  p += F("<small>Das Gerät startet nach dem Speichern neu und verbindet sich. "
+         "Klappt das nicht, öffnet es dieses Netz wieder.</small>"
          "</main></body></html>");
   WiFi.scanDelete();
   server.send(200, "text/html; charset=utf-8", p);
@@ -152,13 +152,13 @@ void sendPresets(const String& note) {
          "input.s{text-align:right}button.t{background:#312d27;color:#f2eee8;"
          "padding:.5rem .6rem;font-weight:400}</style>");
   p += F("</head><body><main><h1>Meldungen</h1>"
-         "<p class=sub>Vorlagen fuer Home Assistant</p>");
+         "<p class=sub>Vorlagen für Home Assistant</p>");
   if (note.length()) p += "<div class=box>" + escape(note) + "</div>";
 
   p += F("<form method=post action=/meldungen><table>");
   for (uint8_t i = 0; i < kMaxPresets; ++i) {
     const String ix = String(i);
-    p += "<tr><td><input name=i" + ix + " placeholder='kuerzel' value='"
+    p += "<tr><td><input name=i" + ix + " placeholder='Kürzel' value='"
          + escape(i < n ? ps[i].id : String()) + "'></td>";
     p += "<td><input name=t" + ix + " placeholder='Text' value='"
          + escape(i < n ? ps[i].title : String()) + "'></td></tr>";
@@ -173,23 +173,24 @@ void sendPresets(const String& note) {
          + (i < n ? String(ps[i].secs) : String()) + "'>"
          + "</td></tr><tr><td colspan=2 style='padding-bottom:.9rem'>"
          + "<button type=button class=t onclick=\"zeig(" + ix + ")\">"
-         + "Auf dem Geraet zeigen</button></td></tr>";
+         + "Auf dem Gerät zeigen</button></td></tr>";
   }
   p += F("</table><button type=submit>Speichern</button></form>");
 
   p += F("<h2 style='font-size:1rem;margin:2rem 0 .6rem'>Aufruf</h2>"
          "<div class=box style='font-family:ui-monospace,monospace;"
          "font-size:.82rem;word-break:break-all'>"
-         "/notify?preset=<i>kuerzel</i><br>"
-         "/notify?preset=<i>kuerzel</i>&amp;clear=1</div>"
-         "<small>Die zweite Form zieht eine stehende Meldung zurueck -- "
-         "etwa wenn die Tuer wieder zu ist. Ohne Vorlage geht auch "
+         "/notify?preset=<i>kürzel</i><br>"
+         "/notify?preset=<i>kürzel</i>&amp;clear=1</div>"
+         "<small>Die zweite Form zieht eine stehende Meldung zurück — "
+         "etwa wenn die Tür wieder zu ist. Ohne Vorlage geht auch "
          "/notify?id=…&amp;title=…&amp;kind=…&amp;secs=…</small>");
 
   p += F("<script>function zeig(i){var f=document.forms[0];"
          "var q='/notify?id=vorschau&title='+encodeURIComponent(f['t'+i].value||'Test')"
          "+'&kind='+f['k'+i].value+'&secs=6';fetch(q);}</script>");
-  p += F("</main></body></html>");
+  p += F("<p style='margin-top:1.8rem'><a href='/'>Zurück zur "
+         "WLAN-Einrichtung</a></p></main></body></html>");
   server.send(200, "text/html; charset=utf-8", p);
 }
 
@@ -222,7 +223,7 @@ void handleSave() {
   const String pass = server.arg("pass");
 
   if (!ssid.length()) {
-    sendForm("Bitte ein Netz auswaehlen oder den Namen eintragen.");
+    sendForm("Bitte ein Netz auswählen oder den Namen eintragen.");
     return;
   }
   P->putString("wssid", ssid);
@@ -235,7 +236,7 @@ void handleSave() {
   p += FPSTR(kCss);
   p += F("</head><body><main><h1>Gespeichert</h1><p class=sub>");
   p += escape(ssid);
-  p += F("</p><div class=box>Das Geraet verbindet sich jetzt. Das Display zeigt, "
+  p += F("</p><div class=box>Das Gerät verbindet sich jetzt. Das Display zeigt, "
          "ob es geklappt hat, und nennt die neue Adresse.</div>"
          "<small>Dieses Einrichtungsnetz wird gleich geschlossen.</small>"
          "</main></body></html>");
@@ -255,7 +256,7 @@ void handleSave() {
 void handleNotify() {
   const String nkey = P->getString("nkey", "");
   if (nkey.length() && server.arg("key") != nkey) {
-    server.send(403, "text/plain", "falscher Schluessel\n");
+    server.send(403, "text/plain", "falscher Schlüssel\n");
     return;
   }
   const bool clear = server.arg("clear") == "1";

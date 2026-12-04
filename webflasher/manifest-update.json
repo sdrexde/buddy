@@ -1,13 +1,13 @@
 {
   "name": "Buddy Update",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "new_install_prompt_erase": false,
   "builds": [
     {
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "firmware/update-0.7.0-esp32-2432S024R.bin",
+          "path": "firmware/update-0.7.1-esp32-2432S024R.bin",
           "offset": 65536
         }
       ]
